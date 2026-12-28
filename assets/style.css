@@ -1,8 +1,8 @@
-@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Google Sans";src:url(google-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{color-scheme:light;--ink:#1d1d1f;--mute:#5f5f66;--blue:#0a55e0;--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.4,.5,1);--gut:max(5vw,20px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.5 Inter,-apple-system,"Helvetica Neue",Arial,sans-serif;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.5 "Google Sans",-apple-system,"Helvetica Neue",Arial,sans-serif;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3,h4,p,dl,dd,ul{margin:0;padding:0}
 h1,h2,h3{font-weight:600;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
 svg{display:block;max-width:100%}
@@ -74,7 +74,7 @@ h1 span{display:inline-block}
 
 .pts circle{fill:#eaaa00;transform-box:fill-box;transform-origin:center}
 .trend{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:calc(1 - var(--p))}
-.tech{font:800 44px Inter,sans-serif;fill:#fff;text-anchor:middle;letter-spacing:2px}
+.tech{font:800 44px "Google Sans",sans-serif;fill:#fff;text-anchor:middle;letter-spacing:2px}
 .hand{transform-origin:400px 330px}
 .tread,.boxes g,.beam,.shine,.streams path,.viz *,.eq i,.pie{animation-play-state:paused}
 .on .tread,.on .boxes g,.on .beam,.on .shine,.on .streams path,.on .viz *,.on .eq i,.on .pie{animation-play-state:running}
@@ -120,7 +120,7 @@ h1 span{display:inline-block}
 @keyframes bar{0%{transform:translateX(-130%)}22%,88%{transform:none;opacity:1}100%{transform:none;opacity:0}}
 
 .ads svg{position:absolute;left:50%;top:8%;height:84%;width:auto;filter:drop-shadow(0 18px 22px rgba(90,20,0,.28))}
-.ads text{font:800 58px Inter,sans-serif;text-anchor:middle;fill:#1746d1;letter-spacing:-3px}
+.ads text{font:800 58px "Google Sans",sans-serif;text-anchor:middle;fill:#1746d1;letter-spacing:-3px}
 .ads svg:nth-child(1){transform:translateX(-118%) rotate(-9deg)}.ads svg:nth-child(2){transform:translateX(-50%);z-index:1}.ads svg:nth-child(3){transform:translateX(18%) rotate(9deg)}
 .motion .ads svg{animation:fan 9s var(--ease) infinite}.motion .ads svg:nth-child(2){animation-delay:-3s}.motion .ads svg:nth-child(3){animation-delay:-6s}
 @keyframes fan{0%,26%{transform:translateX(-118%) rotate(-9deg);z-index:0}33%,59%{transform:translateX(-50%);z-index:2}66%,92%{transform:translateX(18%) rotate(9deg);z-index:1}100%{transform:translateX(-118%) rotate(-9deg);z-index:0}}
