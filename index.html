@@ -173,6 +173,55 @@
   </div>
 </section>
 
+<!-- ============ Ads by channel ============ -->
+<section class="reel" id="ads">
+  <div class="pin">
+    <div class="rtxt">
+      <h2>Ads I’ve made</h2>
+      <div class="tabs" role="tablist" aria-label="Ad channel">
+        <button type="button" role="tab" id="tab-meta" aria-controls="ch-meta">Meta</button>
+        <button type="button" role="tab" id="tab-yt" aria-controls="ch-yt">YouTube</button>
+        <button type="button" role="tab" id="tab-pro" aria-controls="ch-pro">Programmatic</button>
+      </div>
+      <p class="note" aria-live="polite"></p>
+      <p class="ctl"><button type="button" class="next">Next ad</button><button type="button" class="play">Pause</button><button type="button" class="snd">Sound on</button></p>
+    </div>
+    <div class="space">
+      <div class="slot" id="ch-meta" role="tabpanel" aria-labelledby="tab-meta" data-note="Vertical video for feeds, Stories and Reels."><div class="tilt ph">
+        <div class="edge" aria-hidden="true"></div>
+        <div class="face"><div class="strip"><video muted loop playsinline preload="none" poster="media/ad-1.jpg" aria-label="Sample Meta ad 1"><source src="media/ad-1.mp4" type="video/mp4"><source src="media/ad-1.webm" type="video/webm"></video><video muted loop playsinline preload="none" poster="media/ad-2.jpg" aria-label="Sample Meta ad 2"><source src="media/ad-2.mp4" type="video/mp4"><source src="media/ad-2.webm" type="video/webm"></video><video muted loop playsinline preload="none" poster="media/ad-3.jpg" aria-label="Sample Meta ad 3"><source src="media/ad-3.mp4" type="video/mp4"><source src="media/ad-3.webm" type="video/webm"></video></div></div>
+      </div></div>
+      <div class="slot" id="ch-yt" role="tabpanel" aria-labelledby="tab-yt" data-note="Widescreen video that plays before and during other videos."><div class="tilt tv">
+        <div class="edge" aria-hidden="true"></div>
+        <div class="face"><video muted loop playsinline preload="none" poster="media/yt-1.jpg" aria-label="Sample YouTube ad"><source src="media/yt-1.mp4" type="video/mp4"><source src="media/yt-1.webm" type="video/webm"></video><div class="bar" aria-hidden="true"><i></i></div></div>
+      </div></div>
+      <div class="slot" id="ch-pro" role="tabpanel" aria-labelledby="tab-pro" data-note="Static banners, shown on a page the way people see them."><div class="tilt web">
+        <div class="edge" aria-hidden="true"></div>
+        <div class="face">
+          <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+          <img class="lead" src="media/banner-wide.svg" alt="Sample wide banner ad" width="728" height="90">
+          <div class="cols"><div class="copy" aria-hidden="true"><b></b><i></i><i></i><i></i><s></s><i></i><i></i><i></i></div><img src="media/banner-box.svg" alt="Sample square banner ad" width="300" height="400"></div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Before and after ============ -->
+<section class="ba" id="before-after">
+  <div class="batxt">
+    <h2>Before and after</h2>
+    <p>We moved to ads led by athletes and features. Cost per install fell 40%.</p>
+  </div>
+  <div class="cmp">
+    <img src="media/after.svg" alt="Sample ad after the change" width="800" height="800">
+    <img class="old" src="media/before.svg" alt="Sample ad before the change" width="800" height="800">
+    <span class="tag l" aria-hidden="true">Before</span><span class="tag r" aria-hidden="true">After</span>
+    <span class="grip" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <input type="range" min="0" max="100" value="50" id="ba-range" aria-label="Slide to compare the ad before and after">
+  </div>
+</section>
+
 <!-- ============ Work: each tile opens a case study ============ -->
 <section class="work" id="work">
   <header class="head"><h2>Selected work</h2><p>Open any of these for the story behind it.</p></header>

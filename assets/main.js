@@ -202,6 +202,72 @@ reduce.addEventListener('change', measure); short.addEventListener('change', mea
 measure();
 document.fonts && document.fonts.ready.then(measure);
 
+/* ---------- Ads: pick a channel, and the right screen floats in ---------- */
+const reel = $('.reel'), slots = $$('.slot'), tabs = $$('.tabs button');
+$$('.edge').forEach(e => e.innerHTML = Array.from({ length: 12 }, (_, i) => `<i style="transform:translateZ(${-24 + i * 2}px)"></i>`).join(''));
+let ch = 0, held = reduce.matches, near = false, loud = false, spin = 0, mx = 0, my = 0, sx = 0, sy = 0;
+const at = slots.map(() => 0);                          // which ad each channel is on
+const playBtn = $('.play'), sndBtn = $('.snd'), nextBtn = $('.next');
+function sync() {
+  slots.forEach((s, i) => $$('video', s).forEach((v, k) => {
+    v.muted = !loud;
+    if (i === ch && k === at[i] && near && !held) v.play().catch(() => { }); else v.pause();
+  }));
+  const vids = $$('video', slots[ch]);
+  playBtn.hidden = sndBtn.hidden = !vids.length; nextBtn.hidden = vids.length < 2;
+  playBtn.textContent = held ? 'Play' : 'Pause'; sndBtn.textContent = loud ? 'Sound off' : 'Sound on';
+}
+function channel(i) {
+  ch = i;
+  tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
+  slots.forEach((s, k) => s.classList.toggle('now', k === i));
+  $('.note').textContent = slots[i].dataset.note;
+  sync();
+}
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => channel(i));
+  t.addEventListener('keydown', e => {
+    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return;
+    e.preventDefault(); const n = (i + d + tabs.length) % tabs.length; channel(n); tabs[n].focus();
+  });
+});
+nextBtn.addEventListener('click', () => {
+  at[ch] = (at[ch] + 1) % $$('video', slots[ch]).length;
+  $('.strip', slots[ch]).style.transform = `translateY(${-100 * at[ch]}%)`; sync();
+});
+playBtn.addEventListener('click', () => { held = !held; sync(); });
+sndBtn.addEventListener('click', () => { loud = !loud; sync(); });
+reel.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; } });
+function reelFrame(t) {
+  spin = 0;
+  const el = $('.tilt', slots[ch]);
+  if (!near || !motion) { slots.forEach(s => $('.tilt', s).style.transform = ''); return; }
+  const b = reel.getBoundingClientRect(), p = clamp((innerHeight - b.top) / (innerHeight + b.height)), s = t / 1000, wide = ch ? .72 : 1;
+  sx += (mx - sx) * .07; sy += (my - sy) * .07;       // eases toward the mouse
+  el.style.transform = `translateY(${Math.sin(s * 1.1) * 9}px) rotateX(${(16 - p * 18 - sy * 12 + Math.sin(s * .9) * 2) * wide}deg) rotateY(${(-52 + p * 62 + sx * 22 + Math.sin(s * .7) * 3) * wide}deg) rotateZ(${(12 - p * 15) * wide}deg)`;
+  const v = ch === 1 && $('video', slots[1]);
+  if (v && v.duration) $('.bar i').style.transform = `scaleX(${v.currentTime / v.duration})`;
+  spin = requestAnimationFrame(reelFrame);
+}
+new IntersectionObserver(([e]) => { near = e.isIntersecting; sync(); if (near && !spin) spin = requestAnimationFrame(reelFrame); }).observe(reel);
+channel(0);
+
+/* ---------- Before and after: drag to compare; it sweeps once to show how ---------- */
+const cmp = $('.cmp'), range = $('#ba-range');
+let swept = false;
+const reveal = x => { cmp.style.setProperty('--x', x + '%'); $('.l').style.opacity = x < 24 ? 0 : 1; $('.r').style.opacity = x > 76 ? 0 : 1; };
+range.addEventListener('input', () => { swept = true; reveal(+range.value); });
+new IntersectionObserver(([e]) => {
+  if (!e.isIntersecting || swept || !motion) return;
+  swept = true; const s = performance.now(); let mine = true;
+  range.addEventListener('input', () => mine = false, { once: true });
+  (function go(now) {
+    if (!mine) return;
+    const k = clamp((now - s) / 2400), x = 50 + 38 * Math.sin(k * Math.PI * 2) * (1 - k * .3);
+    range.value = x; reveal(x); if (k < 1) requestAnimationFrame(go);
+  })(s);
+}, { threshold: .6 }).observe(cmp);
+
 /* ---------- Loops run only while on screen; the big number counts up once ---------- */
 const seen = new IntersectionObserver(es => es.forEach(e => {
   e.target.classList.toggle('on', e.isIntersecting);
