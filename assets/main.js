@@ -202,6 +202,41 @@ reduce.addEventListener('change', measure); short.addEventListener('change', mea
 measure();
 document.fonts && document.fonts.ready.then(measure);
 
+/* ---------- Ad videos: scroll turns the phone and swipes to the next clip ---------- */
+const reel = $('.reel'), phone = $('.ph'), clips = $$('.strip video'), names = $$('.reel li');
+$('.edge').innerHTML = Array.from({ length: 12 }, (_, i) => `<i style="transform:translateZ(${-24 + i * 2}px)"></i>`).join('');
+let now = 0, held = reduce.matches, near = false, loud = false;
+const playBtn = $('.play'), sndBtn = $('.snd');
+function clip(i) {
+  now = i;
+  $('.strip').style.transform = `translateY(${-100 * i}%)`;
+  names.forEach((n, k) => n.classList.toggle('now', k === i));
+  sync();
+}
+function sync() {
+  clips.forEach((v, k) => {
+    v.muted = !loud;
+    if (k === now && near && !held) v.play().catch(() => { }); else v.pause();
+  });
+  playBtn.textContent = held ? 'Play' : 'Pause'; sndBtn.textContent = loud ? 'Sound off' : 'Sound on';
+}
+playBtn.addEventListener('click', () => { held = !held; sync(); });
+sndBtn.addEventListener('click', () => { loud = !loud; sync(); });
+let turn = 0, spin = 0;
+function reelFrame(t) {
+  spin = 0;
+  if (!near || !motion) { phone.style.transform = ''; return; }
+  const b = reel.getBoundingClientRect(), p = clamp(-b.top / (b.height - innerHeight)), e = clamp((innerHeight - b.top) / innerHeight);
+  turn += (p - turn) * .1;
+  const s = t / 1000, rise = 1 - smooth(e);
+  phone.style.transform = `translateY(${rise * 220 + Math.sin(s * 1.1) * 9}px) rotateX(${14 - turn * 16 + Math.sin(s * .9) * 2}deg) rotateY(${-40 + turn * 66 + Math.sin(s * .7) * 3}deg) rotateZ(${11 - turn * 17}deg)`;
+  const i = Math.min(clips.length - 1, p * clips.length | 0);
+  if (i !== now) clip(i);
+  spin = requestAnimationFrame(reelFrame);
+}
+new IntersectionObserver(([e]) => { near = e.isIntersecting; sync(); if (near && !spin) spin = requestAnimationFrame(reelFrame); }).observe(reel);
+clip(0);
+
 /* ---------- Loops run only while on screen; the big number counts up once ---------- */
 const seen = new IntersectionObserver(es => es.forEach(e => {
   e.target.classList.toggle('on', e.isIntersecting);
